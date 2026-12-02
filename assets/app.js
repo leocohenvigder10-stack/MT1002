@@ -15,6 +15,20 @@
   ];
   const PAPER_MS = 2 * 60 * 60 * 1000;
 
+  // Per-topic colour and a typeset "glyph" that stands for the topic
+  const LOOK = {
+    hyperbolics: { c: '#e8590c', g: String.raw`\int\!\cosh x` },
+    matrices: { c: '#7048e8', g: String.raw`\begin{pmatrix}a&b\\c&d\end{pmatrix}` },
+    vectors: { c: '#1c7ed6', g: String.raw`\mathbf{a}\times\mathbf{b}` },
+    complex: { c: '#d6336c', g: String.raw`re^{i\theta}` },
+    proofs: { c: '#2f9e44', g: String.raw`P(k)\Rightarrow P(k{+}1)` },
+    series: { c: '#1098ad', g: String.raw`\sum_{n=1}^{\infty} a_n` },
+    limits: { c: '#f08c00', g: String.raw`\lim_{x\to a} f(x)` },
+    odes: { c: '#4263eb', g: String.raw`y''+py'+qy` }
+  };
+  const look = t => LOOK[t && t.slug] || { c: '#2456c7', g: '' };
+  const setTC = c => document.documentElement.style.setProperty('--tc', c);
+
   /* ---------------- Data indexes ---------------- */
   const QUESTIONS = [];
   const QBY = {};
@@ -83,7 +97,7 @@
     TOPICS.forEach(t => {
       const st = topicStats(t);
       const active = r.slug === t.slug;
-      h += `<a href="#/t/${t.slug}" class="sb-topic ${active && r.page === 'topic' ? 'active' : ''}"><span class="sb-num">${t.id}</span><span>${esc(t.short || t.title)}</span><span class="sb-pct">${st.pct}%</span></a>`;
+      h += `<a href="#/t/${t.slug}" class="sb-topic ${active && r.page === 'topic' ? 'active' : ''}"><span class="sb-num" style="--c:${look(t).c}">${t.id}</span><span>${esc(t.short || t.title)}</span><span class="sb-pct">${st.pct}%</span></a>`;
       if (active) {
         h += '<div class="sb-sub">' + t.sections.map(s => `<a href="#/t/${t.slug}/s/${encodeURIComponent(s.id)}" class="${S.read[secKey(t, s)] ? 'read' : ''} ${r.sid === s.id ? 'active' : ''}">${esc(s.id)} ${esc(s.title)}</a>`).join('') +
           `<a href="#/t/${t.slug}/practice" class="${r.page === 'practice' ? 'active' : ''}">Practice questions (${t.questions.length})</a>` +
@@ -106,6 +120,7 @@
     const sec = t.sections.find(s => s.id === q.section);
     const el = document.createElement('article');
     el.className = 'qcard'; el.id = 'q-' + q.id;
+    el.style.setProperty('--tc', look(t).c);
     el.innerHTML = `
       <div class="qhead">
         <span class="qsrc">${esc(kindLabel(q))}</span>
@@ -168,6 +183,29 @@
     typeset(container);
   }
 
+  /* Decorative plot for the home hero: axes, grid and a few curves from the course */
+  function heroPlot() {
+    const W = 900, H = 320, ox = 640, oy = 190, sx = 62, sy = 40;
+    const path = (f, a, b) => { let d = '', pen = false; for (let i = 0; i <= 160; i++) { const x = a + (b - a) * i / 160, y = f(x); if (!isFinite(y) || Math.abs(y) > 6) { pen = false; continue; } d += (pen ? 'L' : 'M') + (ox + x * sx).toFixed(1) + ',' + (oy - y * sy).toFixed(1); pen = true; } return d; };
+    let grid = '';
+    for (let x = ox % 31; x < W; x += 31) grid += `<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`;
+    for (let y = oy % 20; y < H; y += 20) grid += `<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`;
+    const curves = [
+      [Math.cosh, -2.4, 2.4, '#ff922b', 'cosh x', 1.7],
+      [Math.sinh, -2.4, 2.4, '#9775fa', 'sinh x', 2.1],
+      [Math.tanh, -4, 4, '#4dabf7', 'tanh x', 3.2],
+      [x => Math.exp(-0.35 * (x + 4)) * Math.sin(3 * (x + 4)) * 1.8, -4, 4.3, '#63e6be', '', 0]
+    ];
+    return `<svg class="plot" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs><linearGradient id="hfade" x1="0" x2="1"><stop offset="0" stop-color="#0f1b2d" stop-opacity="1"/><stop offset=".45" stop-color="#0f1b2d" stop-opacity=".93"/><stop offset=".7" stop-color="#0f1b2d" stop-opacity=".35"/><stop offset="1" stop-color="#0f1b2d" stop-opacity="0"/></linearGradient></defs>
+      <g stroke="#8fb0ff" stroke-opacity=".09" stroke-width="1">${grid}</g>
+      <g stroke="#8fb0ff" stroke-opacity=".45" stroke-width="1.2"><line x1="0" y1="${oy}" x2="${W}" y2="${oy}"/><line x1="${ox}" y1="0" x2="${ox}" y2="${H}"/></g>
+      ${curves.map(([f, a, b, c, lab, lx]) => `<path d="${path(f, a, b)}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" opacity="${lab ? .95 : .55}"/>` +
+        (lab ? `<text x="${ox + lx * sx + 6}" y="${oy - f(lx) * sy - 6}" fill="${c}" font-family="STIX Two Text, serif" font-style="italic" font-size="17">${lab}</text>` : '')).join('')}
+      <rect x="0" y="0" width="${W}" height="${H}" fill="url(#hfade)"/>
+    </svg>`;
+  }
+
   /* ---------------- Pages ---------------- */
   function pageHome() {
     const totalQ = QUESTIONS.length, exQ = QUESTIONS.filter(q => q.kind === 'exam').length;
@@ -180,20 +218,32 @@
     const paperTotals = PAPERS.map((p, i) => bp.reduce((a, r) => a + r.row[i], 0));
     const next = STUDY.find(x => !S.read[secKey(x.t, x.s)]);
     const last = S.attempts[S.attempts.length - 1];
+    const best = S.attempts.reduce((m, a) => Math.max(m, a.score / a.total), -1);
     app.innerHTML = `
-      <div class="crumbs">MT1002 · Mathematics · Semester 1 revision</div>
-      <h1>MT1002 Mathematics</h1>
-      <p class="lede">Notes rebuilt from the lecture handouts, every tutorial-sheet question and every past-paper question, each with hints and a full worked solution. Work through the topics in the order they were lectured, then sit the past papers under timed conditions.</p>
-      <div class="btn-row">
-        ${next ? `<a class="btn primary" href="#/t/${next.t.slug}/s/${encodeURIComponent(next.s.id)}">Continue: ${esc(next.t.short)} §${esc(next.s.id)}</a>` : '<a class="btn primary" href="#/papers">All sections read — sit a paper</a>'}
-        <a class="btn" href="#/papers">Past papers &amp; mock exam</a>
-        <a class="btn ghost" href="#/review">Review queue</a>
+      <section class="hero">${heroPlot()}
+        <div class="hero-in">
+          <span class="label">St Andrews · School of Mathematics &amp; Statistics</span>
+          <h1>MT1002 Mathematics</h1>
+          <p>Lecture notes rebuilt section by section, every tutorial-sheet question and every past-paper question — each with hints and a full worked solution. Learn in lecture order, then sit the papers against the clock.</p>
+          <div class="btn-row">
+            ${next ? `<a class="btn primary" href="#/t/${next.t.slug}/s/${encodeURIComponent(next.s.id)}">Continue · ${esc(next.t.short)} §${esc(next.s.id)}</a>` : '<a class="btn primary" href="#/papers">All sections read — sit a paper</a>'}
+            <a class="btn" href="#/papers">Past papers &amp; mock exam</a>
+            <a class="btn" href="#/review">Review queue</a>
+          </div>
+        </div>
+      </section>
+      <div class="stats">
+        <div class="stat"><span class="label">Sections read</span><div class="v">${Object.keys(S.read).length}<small> / ${STUDY.length}</small></div></div>
+        <div class="stat"><span class="label">Questions tried</span><div class="v">${rated}<small> / ${totalQ}</small></div></div>
+        <div class="stat"><span class="label">Papers sat</span><div class="v">${S.attempts.length}</div></div>
+        <div class="stat"><span class="label">Best paper</span><div class="v">${best >= 0 ? Math.round(best * 100) + '<small>%</small>' : '—'}</div></div>
       </div>
       <h2>Course, in lecture order</h2>
-      <div class="topic-list">${TOPICS.map(t => { const st = topicStats(t); return `
-        <a class="topic-row" href="#/t/${t.slug}"><span class="n">${t.id}.</span>
-          <span><span class="t">${esc(t.title)}</span><br><span class="s">${st.secs} sections · ${st.qs} questions (${t.questions.filter(q => q.kind === 'exam').length} past-paper)</span></span>
-          <span class="p">${st.read}/${st.secs} read · ${st.rated}/${st.qs} tried<div class="bar"><i style="width:${st.pct}%"></i></div></span></a>`; }).join('')}</div>
+      <div class="topic-grid">${TOPICS.map(t => { const st = topicStats(t); const L = look(t); return `
+        <a class="tcard" href="#/t/${t.slug}" style="--c:${L.c}"><span class="glyph">${texBlock(L.g, false)}</span>
+          <span><span class="n">Topic ${t.id}</span><span class="t">${esc(t.title)}</span>
+          <span class="s">${st.secs} sections · ${st.qs} questions · ${t.questions.filter(q => q.kind === 'exam').length} past-paper</span>
+          <div class="bar"><i style="width:${st.pct}%"></i></div></span></a>`; }).join('')}</div>
       <h2>What the exam looks like</h2>
       <p>Two hours, all questions compulsory, non-programmable calculator. Every paper so far has had one question per topic below, with the 9-mark second-order ODE always near the end. Marks by topic (from the three papers in this site):</p>
       <table class="blueprint"><thead><tr><th>Topic</th>${PAPERS.map(p => `<th class="num">${p.short}</th>`).join('')}<th class="num">Average</th></tr></thead>
@@ -214,7 +264,9 @@
     const tut = t.questions.filter(q => q.kind !== 'exam');
     app.innerHTML = `
       <div class="crumbs"><a href="#/">MT1002</a> / Topic ${t.id}</div>
-      <h1>${t.id}. ${esc(t.title)}</h1>
+      <div class="tbanner"><div><span class="label" style="color:var(--tc)">Topic ${t.id} of ${TOPICS.length}</span><h1>${esc(t.title)}</h1>
+        <div class="bar" style="max-width:320px"><i style="width:${st.pct}%"></i></div></div>
+        <span class="glyph">${texBlock(look(t).g, false)}</span></div>
       <div class="notes">${t.intro || ''}</div>
       <div class="btn-row">
         ${t.sections[0] ? `<a class="btn primary" href="#/t/${t.slug}/s/${encodeURIComponent((t.sections.find(s => !S.read[secKey(t, s)]) || t.sections[0]).id)}">${st.read ? 'Continue reading' : 'Start reading'}</a>` : ''}
@@ -243,7 +295,7 @@
     app.innerHTML = `
       <div class="crumbs"><a href="#/">MT1002</a> / <a href="#/t/${t.slug}">${t.id}. ${esc(t.short)}</a> / §${esc(s.id)}</div>
       <h1 class="sec-head"><span class="no">${esc(s.id)}</span><span>${esc(s.title)}</span></h1>
-      <div class="notes">${s.html || ''}</div>
+      <div class="notes notes-card">${s.html || ''}</div>
       <div class="btn-row"><button class="btn ${S.read[k] ? '' : 'primary'}" id="markRead">${S.read[k] ? '✓ Marked as understood' : 'Mark section as understood'}</button></div>
       ${qs.length ? `<h2>Practise this section <span class="faint mono" style="font-size:.8rem">(${qs.length})</span></h2><div id="secQs"></div>` : ''}
       <div class="sec-foot">
@@ -441,7 +493,7 @@
         <p class="mono" style="font-size:.8rem;margin:.4em 0 0">${sc.unmarked ? sc.unmarked + ' parts not yet marked — award marks below. ' : ''}${Object.entries(sc.perTopic).map(([s, v]) => esc((topicBySlug(s) || {}).short) + ' ' + v[0] + '/' + v[1]).join(' · ')}</p>
         <div class="btn-row"><button class="btn primary" id="saveScore">${run.saved ? 'Update saved score' : 'Save score to history'}</button><a class="btn ghost" href="#/papers">Back to papers</a><button class="btn ghost" id="closeRun">Close paper</button></div></div>`;
     }
-    h += '<div id="pp"></div>';
+    h += '<div id="pp" class="paper"></div>';
     app.innerHTML = h;
     const box = $('#pp');
     groups.forEach((g, i) => {
@@ -581,6 +633,7 @@
     document.body.classList.remove('sb-open');
     renderSidebar(r);
     const t = r.slug && topicBySlug(r.slug);
+    setTC(t ? look(t).c : '#2456c7');
     if (r.page === 'topic' && t) pageTopic(t);
     else if (r.page === 'section' && t) pageSection(t, r.sid);
     else if (r.page === 'practice' && t) pagePractice(t);
