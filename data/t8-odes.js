@@ -207,13 +207,13 @@ Read it straight off the ODE: \(y''\to m^2\), \(y'\to m\), \(y\to1\).</p>
     { name: "Solution of first-order linear ODE", tex: String.raw`y=\frac{1}{I(x)}\int I(x)q(x)\,dx+\frac{C}{I(x)}` },
     { name: "Characteristic (auxiliary) equation", tex: String.raw`ay''+by'+cy=0,\ y=e^{mx}\ \Rightarrow\ am^2+bm+c=0` },
     { name: "CF: real distinct roots", tex: String.raw`y_{CF}=Ae^{m_1x}+Be^{m_2x}` },
-    { name: "CF: complex roots m = α ± βi", tex: String.raw`y_{CF}=e^{\alpha x}\left(A\cos\beta x+B\sin\beta x\right)` },
+    { name: "CF: complex roots \\(m=\\alpha\\pm\\beta i\\)", tex: String.raw`y_{CF}=e^{\alpha x}\left(A\cos\beta x+B\sin\beta x\right)` },
     { name: "CF: repeated root m", tex: String.raw`y_{CF}=(A+Bx)e^{mx}` },
     { name: "General solution", tex: String.raw`y_{GS}=y_{CF}+y_{PI}` },
     { name: "Trial PI: polynomial", tex: String.raw`f=x^n\ \Rightarrow\ y_{PI}=a_nx^n+\dots+a_1x+a_0` },
     { name: "Trial PI: trig", tex: String.raw`f=\cos\alpha x\ \text{or}\ \sin\alpha x\ \Rightarrow\ y_{PI}=a\cos\alpha x+b\sin\alpha x` },
     { name: "Trial PI: exponential", tex: String.raw`f=e^{\alpha x}\Rightarrow ae^{\alpha x};\ \ \alpha\text{ simple root}\Rightarrow axe^{\alpha x};\ \ \alpha\text{ repeated root}\Rightarrow ax^2e^{\alpha x}` },
-    { name: "Substituting y = u e^{kx}", tex: String.raw`(D^2+bD+c)(ue^{kx})=e^{kx}\left[u''+(2k+b)u'+(k^2+bk+c)u\right]` }
+    { name: "Substituting \\(y=ue^{kx}\\)", tex: String.raw`(D^2+bD+c)(ue^{kx})=e^{kx}\left[u''+(2k+b)u'+(k^2+bk+c)u\right]` }
   ],
   flashcards: [
     { front: String.raw`What is the <strong>order</strong> of an ODE?`, back: String.raw`The order of the highest derivative in it. A general solution of an \(n\)th-order ODE has \(n\) arbitrary constants.` },

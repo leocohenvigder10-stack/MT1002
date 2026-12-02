@@ -8,7 +8,7 @@ registerTopic({
 <p>Every past paper has one 9–11 mark question on this topic. It always mixes a short identity or derivative proof "from the exponential definitions" with a 5-mark integral (completing the square + hyperbolic substitution, or a reduction formula). These are very learnable marks.</p>`,
   examFocus: [
     String.raw`Derive the derivative of an inverse hyperbolic function by implicit differentiation, choosing the correct sign of the square root: \(\frac{d}{dx}\cosh^{-1}x\) (Dec 24 Q5b), \(\frac{d}{dx}\sinh^{-1}x\) (May 25 Q8b), \(\frac{d}{dx}\operatorname{sech}^{-1}x\) (Dec 25 Q3e).`,
-    String.raw`Evaluate \(\int \frac{dx}{\sqrt{ax^2+bx+c}}\) by completing the square and a single sinh substitution — 5 marks each time: \(\sqrt{9x^2+3x+1}\) (Dec 24 Q5c), \(\sqrt{4x^2+4x+5}\) (May 25 Q8c).`,
+    String.raw`Evaluate \(\int \frac{dx}{\sqrt{ax^2+bx+c}}\) by completing the square and a single \(\sinh\) substitution — 5 marks each time: \(\sqrt{9x^2+3x+1}\) (Dec 24 Q5c), \(\sqrt{4x^2+4x+5}\) (May 25 Q8c).`,
     String.raw`Prove a hyperbolic identity directly from the exponential definitions: \(2\sinh x\cosh x=\sinh 2x\) (May 25 Q8a), \(\tanh^2x = 1-\operatorname{sech}^2x\) (Dec 25 Q3a).`,
     String.raw`Find a logarithm formula for an inverse hyperbolic function by solving a quadratic in \(e^y\): \(\operatorname{sech}^{-1}x\) (Dec 25 Q3d); \(\sinh^{-1}x\) is tutorial Q5.`,
     String.raw`Derive and apply a reduction formula: \(\int\tanh^n x\,dx\), then \(\int\tanh^5x\,dx\) (Dec 25 Q3c, 5 marks). Tutorial Q12 does the same for \(\int\cos^n(2x)\,dx\).`,
@@ -64,7 +64,7 @@ For \(|x| \lt 1\) this is exactly \(\tanh^{-1}x+C\) (Section 2.4).</div></div>`
     {
       id: "2.1",
       title: "Hyperbolic functions: definitions and initial properties",
-      html: String.raw`<div class="defn"><h4>Definition 2.1 (cosh, sinh, tanh)</h4><p>\[\cosh x=\frac{e^x+e^{-x}}{2},\qquad \sinh x=\frac{e^x-e^{-x}}{2},\qquad \tanh x=\frac{\sinh x}{\cosh x}=\frac{e^x-e^{-x}}{e^x+e^{-x}}.\]</p></div>
+      html: String.raw`<div class="defn"><h4>Definition 2.1 (\(\cosh, \sinh, \tanh\))</h4><p>\[\cosh x=\frac{e^x+e^{-x}}{2},\qquad \sinh x=\frac{e^x-e^{-x}}{2},\qquad \tanh x=\frac{\sinh x}{\cosh x}=\frac{e^x-e^{-x}}{e^x+e^{-x}}.\]</p></div>
 <p>All three are defined for every real \(x\). Since \(e^x,e^{-x} \gt 0\), \(\cosh x \gt 0\) always (in fact \(\cosh x\ge1\)).</p>
 <div class="thm"><h4>Key properties</h4><ul>
 <li>\(\cosh 0=1\), \(\sinh 0=0\), \(\tanh 0=0\).</li>
@@ -93,7 +93,7 @@ For \(|x| \lt 1\) this is exactly \(\tanh^{-1}x+C\) (Section 2.4).</div></div>`
 <li>\(\sinh x\): odd, increasing, passes through the origin with gradient 1; behaves like \(\frac12e^x\) as \(x\to\infty\) and \(-\frac12e^{-x}\) as \(x\to-\infty\).</li>
 <li>\(\tanh x\): odd, increasing, through the origin with gradient 1, horizontal asymptotes \(y=\pm1\) (never reached).</li>
 </ul>
-<div class="defn"><h4>Definition 2.2 (sech, cosech, coth)</h4><p>\[\operatorname{sech}x=\frac{1}{\cosh x}=\frac{2}{e^x+e^{-x}},\quad \operatorname{cosech}x=\frac{1}{\sinh x}=\frac{2}{e^x-e^{-x}},\quad \coth x=\frac{1}{\tanh x}=\frac{e^x+e^{-x}}{e^x-e^{-x}}.\]</p><p>\(\operatorname{sech}\) is even, bell-shaped with maximum 1 at \(x=0\) and \(0 \lt \operatorname{sech}x\le1\). \(\operatorname{cosech}\) and \(\coth\) are odd and undefined at \(x=0\) (vertical asymptote); \(\coth x\to\pm1\) as \(x\to\pm\infty\).</p></div>`
+<div class="defn"><h4>Definition 2.2 (\(\operatorname{sech}, \operatorname{cosech}, \coth\))</h4><p>\[\operatorname{sech}x=\frac{1}{\cosh x}=\frac{2}{e^x+e^{-x}},\quad \operatorname{cosech}x=\frac{1}{\sinh x}=\frac{2}{e^x-e^{-x}},\quad \coth x=\frac{1}{\tanh x}=\frac{e^x+e^{-x}}{e^x-e^{-x}}.\]</p><p>\(\operatorname{sech}\) is even, bell-shaped with maximum 1 at \(x=0\) and \(0 \lt \operatorname{sech}x\le1\). \(\operatorname{cosech}\) and \(\coth\) are odd and undefined at \(x=0\) (vertical asymptote); \(\coth x\to\pm1\) as \(x\to\pm\infty\).</p></div>`
     },
     {
       id: "2.2",
@@ -336,32 +336,32 @@ Then \(I_5=\frac15\cos^4x\sin x+\frac45I_3\), \(I_3=\frac13\cos^2x\sin x+\frac23
     }
   ],
   formulas: [
-    { name: "Definition of cosh", tex: String.raw`\cosh x=\frac{e^x+e^{-x}}{2}` },
-    { name: "Definition of sinh", tex: String.raw`\sinh x=\frac{e^x-e^{-x}}{2}` },
-    { name: "Definition of tanh", tex: String.raw`\tanh x=\frac{\sinh x}{\cosh x}=\frac{e^x-e^{-x}}{e^x+e^{-x}}` },
+    { name: "Definition of \\(\\cosh\\)", tex: String.raw`\cosh x=\frac{e^x+e^{-x}}{2}` },
+    { name: "Definition of \\(\\sinh\\)", tex: String.raw`\sinh x=\frac{e^x-e^{-x}}{2}` },
+    { name: "Definition of \\(\\tanh\\)", tex: String.raw`\tanh x=\frac{\sinh x}{\cosh x}=\frac{e^x-e^{-x}}{e^x+e^{-x}}` },
     { name: "Reciprocal functions", tex: String.raw`\operatorname{sech}x=\frac1{\cosh x},\quad\operatorname{cosech}x=\frac1{\sinh x},\quad\coth x=\frac1{\tanh x}` },
     { name: "Fundamental identity", tex: String.raw`\cosh^2x-\sinh^2x=1` },
-    { name: "tanh/sech identity", tex: String.raw`1-\tanh^2x=\operatorname{sech}^2x` },
-    { name: "coth/cosech identity", tex: String.raw`\coth^2x-1=\operatorname{cosech}^2x` },
-    { name: "Double angle (sinh)", tex: String.raw`\sinh2x=2\sinh x\cosh x` },
-    { name: "Double angle (cosh)", tex: String.raw`\cosh2x=\cosh^2x+\sinh^2x=1+2\sinh^2x=2\cosh^2x-1` },
+    { name: "\\(\\tanh\\) / \\(\\operatorname{sech}\\) identity", tex: String.raw`1-\tanh^2x=\operatorname{sech}^2x` },
+    { name: "\\(\\coth\\) / \\(\\operatorname{cosech}\\) identity", tex: String.raw`\coth^2x-1=\operatorname{cosech}^2x` },
+    { name: "Double angle (\\(\\sinh\\))", tex: String.raw`\sinh2x=2\sinh x\cosh x` },
+    { name: "Double angle (\\(\\cosh\\))", tex: String.raw`\cosh2x=\cosh^2x+\sinh^2x=1+2\sinh^2x=2\cosh^2x-1` },
     { name: "Addition formulas", tex: String.raw`\sinh(x\pm y)=\sinh x\cosh y\pm\cosh x\sinh y,\quad \cosh(x\pm y)=\cosh x\cosh y\pm\sinh x\sinh y` },
-    { name: "Inverse cosh", tex: String.raw`\cosh^{-1}x=\ln\left(x+\sqrt{x^2-1}\right),\ x\ge1` },
-    { name: "Inverse sinh", tex: String.raw`\sinh^{-1}x=\ln\left(x+\sqrt{x^2+1}\right)` },
-    { name: "Inverse tanh", tex: String.raw`\tanh^{-1}x=\frac12\ln\left(\frac{1+x}{1-x}\right),\ |x|<1` },
-    { name: "Derivatives of cosh, sinh, tanh", tex: String.raw`(\cosh x)'=\sinh x,\quad(\sinh x)'=\cosh x,\quad(\tanh x)'=\operatorname{sech}^2x` },
-    { name: "Derivatives of sech, cosech, coth", tex: String.raw`(\operatorname{sech}x)'=-\operatorname{sech}x\tanh x,\quad(\operatorname{cosech}x)'=-\operatorname{cosech}x\coth x,\quad(\coth x)'=-\operatorname{cosech}^2x` },
+    { name: "Inverse \\(\\cosh\\)", tex: String.raw`\cosh^{-1}x=\ln\left(x+\sqrt{x^2-1}\right),\ x\ge1` },
+    { name: "Inverse \\(\\sinh\\)", tex: String.raw`\sinh^{-1}x=\ln\left(x+\sqrt{x^2+1}\right)` },
+    { name: "Inverse \\(\\tanh\\)", tex: String.raw`\tanh^{-1}x=\frac12\ln\left(\frac{1+x}{1-x}\right),\ |x|<1` },
+    { name: "Derivatives of \\(\\cosh, \\sinh, \\tanh\\)", tex: String.raw`(\cosh x)'=\sinh x,\quad(\sinh x)'=\cosh x,\quad(\tanh x)'=\operatorname{sech}^2x` },
+    { name: "Derivatives of \\(\\operatorname{sech}, \\operatorname{cosech}, \\coth\\)", tex: String.raw`(\operatorname{sech}x)'=-\operatorname{sech}x\tanh x,\quad(\operatorname{cosech}x)'=-\operatorname{cosech}x\coth x,\quad(\coth x)'=-\operatorname{cosech}^2x` },
     { name: "Derivatives of inverses", tex: String.raw`\frac{d}{dx}\cosh^{-1}x=\frac1{\sqrt{x^2-1}},\quad\frac{d}{dx}\sinh^{-1}x=\frac1{\sqrt{x^2+1}},\quad\frac{d}{dx}\tanh^{-1}x=\frac1{1-x^2}` },
-    { name: "Integrals of tanh and coth", tex: String.raw`\int\tanh x\,dx=\ln(\cosh x)+C,\quad\int\coth x\,dx=\ln|\sinh x|+C` },
+    { name: "Integrals of \\(\\tanh\\) and \\(\\coth\\)", tex: String.raw`\int\tanh x\,dx=\ln(\cosh x)+C,\quad\int\coth x\,dx=\ln|\sinh x|+C` },
     { name: "f'/f rule", tex: String.raw`\int\frac{f'(x)}{f(x)}\,dx=\ln|f(x)|+C` },
     { name: "Inverse-hyperbolic standard integrals", tex: String.raw`\int\frac{dx}{\sqrt{x^2+a^2}}=\sinh^{-1}\frac xa+C,\quad\int\frac{dx}{\sqrt{x^2-a^2}}=\cosh^{-1}\frac xa+C` },
     { name: "Inverse-trig standard integrals", tex: String.raw`\int\frac{a\,dx}{\sqrt{b^2-x^2}}=a\sin^{-1}\frac xb+C,\quad\int\frac{a\,dx}{b^2+x^2}=\frac ab\tan^{-1}\frac xb+C` },
     { name: "Completing the square", tex: String.raw`ax^2+bx+c=\left(\sqrt a\,x+\frac{b}{2\sqrt a}\right)^2+\left(c-\frac{b^2}{4a}\right)` },
-    { name: "Squares of sin and cos", tex: String.raw`\sin^2x=\tfrac12(1-\cos2x),\quad\cos^2x=\tfrac12(1+\cos2x)` },
-    { name: "Squares of sinh and cosh", tex: String.raw`\sinh^2x=\tfrac12(\cosh2x-1),\quad\cosh^2x=\tfrac12(\cosh2x+1)` },
+    { name: "Squares of \\(\\sin\\) and \\(\\cos\\)", tex: String.raw`\sin^2x=\tfrac12(1-\cos2x),\quad\cos^2x=\tfrac12(1+\cos2x)` },
+    { name: "Squares of \\(\\sinh\\) and \\(\\cosh\\)", tex: String.raw`\sinh^2x=\tfrac12(\cosh2x-1),\quad\cosh^2x=\tfrac12(\cosh2x+1)` },
     { name: "Triple angle", tex: String.raw`\cos3x=4\cos^3x-3\cos x` },
     { name: "Integration by parts", tex: String.raw`\int uv'\,dx=uv-\int vu'\,dx` },
-    { name: "Reduction formula for cos^n", tex: String.raw`\int\cos^nx\,dx=\frac1n\cos^{n-1}x\sin x+\frac{n-1}{n}\int\cos^{n-2}x\,dx` }
+    { name: "Reduction formula for \\(\\cos^n\\)", tex: String.raw`\int\cos^nx\,dx=\frac1n\cos^{n-1}x\sin x+\frac{n-1}{n}\int\cos^{n-2}x\,dx` }
   ],
   flashcards: [
     { front: String.raw`Define \(\cosh x\) and \(\sinh x\).`, back: String.raw`\(\cosh x=\frac{e^x+e^{-x}}{2}\), \(\sinh x=\frac{e^x-e^{-x}}{2}\).` },

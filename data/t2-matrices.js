@@ -112,7 +112,7 @@ which is the \(ij\)-th entry of \(AB\) plus the \(ij\)-th entry of \(AC\). Since
 <div class="example"><h4>Example 4.10</h4><div class="working"><p>\(\begin{pmatrix}1&2&3\\2&3&4\end{pmatrix}\) is not square, so neither diagonal nor symmetric.</p>
 <p>\(\begin{pmatrix}1&2&3\\2&3&4\\3&5&5\end{pmatrix}\) is square but not symmetric (\(b_{23}=4\ne5=b_{32}\)) and not diagonal.</p>
 <p>\(\begin{pmatrix}1&2&3\\2&3&4\\3&4&5\end{pmatrix}\) is symmetric. \(\begin{pmatrix}1&0&0\\0&2&0\\0&0&0\end{pmatrix}\) is diagonal and symmetric — every diagonal matrix is symmetric. \(I_p\) and \(0_{p\times p}\) are both diagonal and symmetric.</p></div></div>
-<div class="aside"><h4>Not in the notes, but used in Dec 2025 Q2(d)</h4><p>A square matrix is <strong>lower triangular</strong> if every entry above the leading diagonal is \(0\) (\(x_{ij}=0\) for \(i&lt;j\)), and <strong>upper triangular</strong> if every entry below it is 0. The paper defines this for you; its determinant is the product of the diagonal entries (see Section 2.8).</p></div>`
+<div class="aside"><h4>Not in the notes, but used in Dec 2025 Q2(d)</h4><p>A square matrix is <strong>lower triangular</strong> if every entry above the leading diagonal is \(0\) (\(x_{ij}=0\) for \(i \lt j\)), and <strong>upper triangular</strong> if every entry below it is 0. The paper defines this for you; its determinant is the product of the diagonal entries (see Section 2.8).</p></div>`
     },
     {
       id: "2.6",
@@ -667,7 +667,7 @@ So \(x=-9,\ y=\frac52\). Check: \(-9+4(\frac52)=1\), \(-2(-9)-6(\frac52)=18-15=3
     {
       id: "dec25-2d", kind: "exam", source: "Dec 2025 Q2(d)", paper: "dec25", qnum: 2, part: "d", marks: 2, section: "2.8", difficulty: 2,
       stem: "",
-      prompt: String.raw`A square matrix \(X\) is <em>lower triangular</em> if every entry above the leading diagonal is 0, i.e. if \(i&lt;j\) then \(x_{ij}=0\). Show that for any \(3\times3\) lower triangular matrix \(X\), the determinant \(\det(X)\) is the product of the entries on the leading diagonal.`,
+      prompt: String.raw`A square matrix \(X\) is <em>lower triangular</em> if every entry above the leading diagonal is 0, i.e. if \(i \lt j\) then \(x_{ij}=0\). Show that for any \(3\times3\) lower triangular matrix \(X\), the determinant \(\det(X)\) is the product of the entries on the leading diagonal.`,
       hints: [String.raw`Write \(X\) with general entries, putting zeros above the diagonal.`, String.raw`Expand along the top row: two of the three terms vanish.`],
       solution: String.raw`<p>A general \(3\times3\) lower triangular matrix is
 \[ X=\begin{pmatrix}x_{11}&0&0\\x_{21}&x_{22}&0\\x_{31}&x_{32}&x_{33}\end{pmatrix}. \]

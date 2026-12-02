@@ -151,7 +151,7 @@ At \(x=0\) this is again \(\frac00\), so apply the rule again:
     },
     {
       id: "1.11",
-      title: "Limits of Indeterminate Form ∞/∞",
+      title: "Limits of Indeterminate Form \\(\\infty/\\infty\\)",
       html: String.raw`<p>What if the numerator and denominator both tend to infinity? Suppose \(\frac{f(x)}{g(x)}\to L\) as \(x\to c\), with \(f(x)\to\infty\) and \(g(x)\to\infty\). Then \(\frac{1}{g}\) and \(\frac1f\) both tend to 0, and the \(\frac00\) rule gives
 \[L=\lim_{x\to c}\frac{f}{g}=\lim_{x\to c}\frac{1/g}{1/f}=\lim_{x\to c}\frac{-g'/g^2}{-f'/f^2}=\lim_{x\to c}\frac{f^2}{g^2}\cdot\lim_{x\to c}\frac{g'}{f'}=L^2\lim_{x\to c}\frac{g'(x)}{f'(x)}.\]
 Rearranging gives \(L=\lim_{x\to c}\frac{f'(x)}{g'(x)}\).</p>
@@ -166,7 +166,7 @@ Applying the rule repeatedly gives \(\frac{x^n}{e^x}\to0\) for every power \(n\)
     },
     {
       id: "1.11b",
-      title: "Forms 0×∞ and ∞−∞ (Examples 1.20, 1.21, 1.24)",
+      title: "Forms \\(0\\times\\infty\\) and \\(\\infty-\\infty\\) (Examples 1.20, 1.21, 1.24)",
       html: String.raw`<p>l'Hôpital's rule only applies to quotients of the form \(\frac00\) or \(\frac{\infty}{\infty}\). Other indeterminate forms must first be <strong>rewritten as such a quotient</strong>.</p>
 <div class="method"><h4>Method: \(0\times\infty\)</h4><p>Write the product \(fg\) as a quotient by moving one factor into the denominator as a reciprocal:
 \[f g=\frac{g}{1/f}\quad\text{or}\quad fg=\frac{f}{1/g}.\]
@@ -186,7 +186,7 @@ again \(\frac00\), so apply the rule once more:
     },
     {
       id: "1.11c",
-      title: "Exponential Forms 1^∞ and 0^0 (Examples 1.22, 1.23, 1.25)",
+      title: "Exponential Forms \\(1^\\infty\\) and \\(0^0\\) (Examples 1.22, 1.23, 1.25)",
       html: String.raw`<p>When the variable appears in an exponent, as in \(y=f(x)^{g(x)}\), <strong>take logarithms</strong>. This turns the power into a product, \(\ln y=g(x)\ln f(x)\), which is a \(0\times\infty\) problem. Find \(\lim\ln y\), then exponentiate, using continuity of \(e^x\) (Section 1.2).</p>
 <div class="method"><h4>Method: forms \(1^\infty\), \(0^0\), \(\infty^0\)</h4><ol>
 <li>Let \(y=f(x)^{g(x)}\). Then \(\ln y=g(x)\ln f(x)\).</li>
@@ -234,13 +234,13 @@ dividing top and bottom by \(4^x\). So \(f(x)\to e^{\ln4}=4\), and \(x_n\to4\).<
     { name: "Limit through a continuous function", tex: String.raw`\lim_{x\to c}f(g(x))=f\Big(\lim_{x\to c}g(x)\Big)\quad (f \text{ continuous})` },
     { name: "Derivative as a limit", tex: String.raw`f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}` },
     { name: "Indeterminate forms", tex: String.raw`\tfrac00,\ \tfrac\infty\infty,\ 0\times\infty,\ 0^0,\ \infty^0,\ 1^\infty,\ \infty-\infty` },
-    { name: "l'Hôpital's rule (0/0 or ∞/∞ only)", tex: String.raw`\lim_{x\to c}\frac{f(x)}{g(x)}=\lim_{x\to c}\frac{f'(x)}{g'(x)}` },
+    { name: "l'Hôpital's rule (\\(0/0\\) or \\(\\infty/\\infty\\) only)", tex: String.raw`\lim_{x\to c}\frac{f(x)}{g(x)}=\lim_{x\to c}\frac{f'(x)}{g'(x)}` },
     { name: "Exponential forms via logs", tex: String.raw`y=f^{g}\ \Rightarrow\ \ln y=g\ln f,\qquad \lim y=e^{\lim\ln y}` },
-    { name: "Standard limit: sin x / x", tex: String.raw`\lim_{x\to0}\frac{\sin x}{x}=1` },
-    { name: "Standard limit: (1 − cos x)/x²", tex: String.raw`\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12` },
-    { name: "Standard limit: ln(1+x)/x", tex: String.raw`\lim_{x\to0}\frac{\ln(1+x)}{x}=1` },
+    { name: "Standard limit: \\(\\sin x / x\\)", tex: String.raw`\lim_{x\to0}\frac{\sin x}{x}=1` },
+    { name: "Standard limit: \\((1-\\cos x)/x^2\\)", tex: String.raw`\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12` },
+    { name: "Standard limit: \\(\\ln(1+x)/x\\)", tex: String.raw`\lim_{x\to0}\frac{\ln(1+x)}{x}=1` },
     { name: "Definition of e", tex: String.raw`\lim_{x\to0}(1+x)^{1/x}=e,\qquad \lim_{x\to\infty}\left(1+\frac ax\right)^x=e^a` },
-    { name: "x ln x and x^x", tex: String.raw`\lim_{x\to0^+}x\ln x=0,\qquad \lim_{x\to0^+}x^x=1` },
+    { name: "\\(x\\ln x\\) and \\(x^x\\)", tex: String.raw`\lim_{x\to0^+}x\ln x=0,\qquad \lim_{x\to0^+}x^x=1` },
     { name: "Exponentials beat powers", tex: String.raw`\lim_{x\to\infty}\frac{x^n}{e^x}=0` },
     { name: "Difference of cubes", tex: String.raw`x^3-a^3=(x-a)(x^2+ax+a^2)` }
   ],

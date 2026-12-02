@@ -105,7 +105,7 @@ registerTopic({
       html: String.raw`<div class="defn"><h4>Definition 4.3 (Perpendicular bisector)</h4><p>The solutions of \(|z-w|=|z-v|\) are the points equidistant from \(w\) and \(v\): the <b>perpendicular bisector</b> of the segment from \(w\) to \(v\) (the line through the midpoint, perpendicular to the segment).</p></div>
 <div class="thm"><h4>Horizontal and vertical lines</h4><p>The vertical line through \(w\): \(\operatorname{Re}(z)=\operatorname{Re}(w)\), i.e. \(\operatorname{Re}(z-w)=0\).<br>The horizontal line through \(w\): \(\operatorname{Im}(z-w)=0\).</p></div>
 <div class="method"><h4>Getting a Cartesian equation (to check a sketch)</h4><p>Put \(z=x+iy\), square both sides of a modulus equation and simplify. E.g. \(|z-1|=|z-i|\): \((x-1)^2+y^2=x^2+(y-1)^2 \Rightarrow -2x=-2y\Rightarrow y=x\).</p></div>
-<div class="defn"><h4>Half-lines: \(\operatorname{Arg}(z-w)=\theta\) (exercise in the notes)</h4><p>\(\operatorname{Arg}(z-w)=\theta\) says the vector from \(w\) to \(z\) points in direction \(\theta\). The solution set is the <b>half-line (ray) starting at \(w\) at angle \(\theta\)</b> to the positive real direction, <b>not including \(w\) itself</b> (Arg 0 is undefined). Adding \(|z-w|\le r\) cuts it down to a segment of length \(r\).</p></div>
+<div class="defn"><h4>Half-lines: \(\operatorname{Arg}(z-w)=\theta\) (exercise in the notes)</h4><p>\(\operatorname{Arg}(z-w)=\theta\) says the vector from \(w\) to \(z\) points in direction \(\theta\). The solution set is the <b>half-line (ray) starting at \(w\) at angle \(\theta\)</b> to the positive real direction, <b>not including \(w\) itself</b> (\(\operatorname{Arg} 0\) is undefined). Adding \(|z-w|\le r\) cuts it down to a segment of length \(r\).</p></div>
 <div class="aside"><h4>Lines through the origin</h4><p>\(\operatorname{Im}(z)=\operatorname{Re}(z)\) is the line \(y=x\); \(\operatorname{Im}(z)=-\operatorname{Re}(z)\) is \(y=-x\) (Dec 2025 Q1(e)).</p></div>`
     },
     {
@@ -177,7 +177,7 @@ registerTopic({
     },
     {
       id: "7.3",
-      title: "Exponential forms of cos and sin; angle sums; Euler's identity",
+      title: "Exponential forms of \\(\\cos\\) and \\(\\sin\\); angle sums; Euler's identity",
       html: String.raw`<p>Since cos is even and sin is odd, \(e^{-i\theta}=\cos\theta-i\sin\theta\). Adding and subtracting this from \(e^{i\theta}=\cos\theta+i\sin\theta\):</p>
 <div class="thm"><h4>Exponential forms</h4>\[ \cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2},\qquad \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}. \]</div>
 <div class="example"><h4>Example</h4><p>Show \(\cos^2\theta=\tfrac12(\cos2\theta+1)\).</p><div class="working">\(\cos^2\theta=\dfrac{(e^{i\theta}+e^{-i\theta})^2}{4}=\dfrac{e^{2i\theta}+2+e^{-2i\theta}}{4}=\dfrac12\left(\dfrac{e^{2i\theta}+e^{-2i\theta}}{2}+1\right)=\dfrac12(\cos2\theta+1).\)</div></div>
@@ -202,10 +202,10 @@ registerTopic({
     { name: "Modulus-argument form", tex: String.raw`z=r(\cos\theta+i\sin\theta)` },
     { name: "Product rule for mod/arg", tex: String.raw`|zw|=|z||w|,\quad \operatorname{Arg}(zw)=\operatorname{Arg}z+\operatorname{Arg}w+2\pi k` },
     { name: "de Moivre's theorem", tex: String.raw`(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta` },
-    { name: "n-th roots of w", tex: String.raw`z_k=|w|^{1/n}\left(\cos\frac{\varphi+2\pi k}{n}+i\sin\frac{\varphi+2\pi k}{n}\right),\ k=0,\dots,n-1` },
+    { name: "\\(n\\)th roots of \\(w\\)", tex: String.raw`z_k=|w|^{1/n}\left(\cos\frac{\varphi+2\pi k}{n}+i\sin\frac{\varphi+2\pi k}{n}\right),\ k=0,\dots,n-1` },
     { name: "Euler's formula", tex: String.raw`e^{i\theta}=\cos\theta+i\sin\theta` },
     { name: "Polar form", tex: String.raw`z=re^{i\theta},\quad (re^{i\theta})^n=r^ne^{in\theta}` },
-    { name: "Exponential cos and sin", tex: String.raw`\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2},\quad \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}` },
+    { name: "Exponential \\(\\cos\\) and \\(\\sin\\)", tex: String.raw`\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2},\quad \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}` },
     { name: "Euler's identity", tex: String.raw`e^{i\pi}+1=0` },
     { name: "Triple angle formulae", tex: String.raw`\cos3\theta=4\cos^3\theta-3\cos\theta,\quad \sin3\theta=3\sin\theta-4\sin^3\theta` }
   ],

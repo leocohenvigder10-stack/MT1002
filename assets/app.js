@@ -95,6 +95,7 @@
     h += `<a href="#/review" class="${r.page === 'review' ? 'active' : ''}">Review queue (${QUESTIONS.filter(q => S.rating[q.id] != null && S.rating[q.id] < 2).length})</a>`;
     h += `<a href="#/formulas" class="${r.page === 'formulas' ? 'active' : ''}">Formula sheet</a>`;
     sb.innerHTML = h;
+    typeset(sb);
   }
 
   /* ---------------- Question card ---------------- */
@@ -535,7 +536,8 @@
       if (!qs.length) { res.innerHTML = '<div class="pad faint mono" style="font-size:.8rem">Type to search. Enter opens the highlighted result; Esc closes.</div>'; hits = []; return; }
       hits = SEARCH.map(x => { const hay = (x.title + ' ' + x.text).toLowerCase(); let sc = 0; for (const w of qs) { const i = hay.indexOf(w); if (i < 0) return null; sc += (x.title.toLowerCase().includes(w) ? 5 : 1); } return { x, sc, i: hay.indexOf(qs[0]) }; }).filter(Boolean).sort((a, b) => b.sc - a.sc).slice(0, 40);
       sel = 0;
-      res.innerHTML = hits.length ? hits.map((h, k) => { const txt = h.x.text; const i = Math.max(0, txt.toLowerCase().indexOf(qs[0]) - 50); return `<a class="res ${k === sel ? 'sel' : ''}" href="${h.x.href}"><span class="label">${esc(h.x.kind)}</span>${esc(h.x.title)}<div class="snip">${esc((i ? '…' : '') + txt.slice(i, i + 150))}…</div></a>`; }).join('') : '<div class="pad empty">No matches.</div>';
+      res.innerHTML = hits.length ? hits.map((h, k) => { const txt = h.x.text; const i = Math.max(0, txt.toLowerCase().indexOf(qs[0]) - 50); return `<a class="res ${k === sel ? 'sel' : ''}" href="${h.x.href}"><span class="label">${esc(h.x.kind)}</span><span class="rt">${esc(h.x.title)}</span><div class="snip">${esc((i ? '…' : '') + txt.slice(i, i + 150))}…</div></a>`; }).join('') : '<div class="pad empty">No matches.</div>';
+      $$('.rt', res).forEach(typeset);
     };
     inp.addEventListener('input', draw);
     inp.addEventListener('keydown', e => {
@@ -589,6 +591,8 @@
     else if (r.page === 'review') pageReview();
     else if (r.page === 'formulas') pageFormulas(r.slug);
     else pageHome();
+    // titles and labels may contain TeX; typeset any that were not covered by the page's own pass
+    $$('h1, h2, .crumbs, .toc, .sec-foot, .topic-list, .fn, td, .btn, .qsrc', app).forEach(el => { if (el.textContent.includes('\\(') && !el.querySelector('.katex')) typeset(el); });
     if (r.page !== 'formulas') window.scrollTo(0, 0);
     const a = $('#sidebar a.active'); if (a) a.scrollIntoView({ block: 'nearest' });
   }

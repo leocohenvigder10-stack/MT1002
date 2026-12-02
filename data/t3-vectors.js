@@ -348,7 +348,7 @@ Use it to check your answer quickly. For parallel planes written with the <em>sa
     { front: String.raw`\( |\mathbf{a}\times\mathbf{b}| = \;? \)`, back: String.raw`\( |\mathbf{a}||\mathbf{b}|\sin\theta \) = area of the parallelogram with sides \( \mathbf{a},\mathbf{b} \)` },
     { front: String.raw`Area of a triangle with sides \( \mathbf{a}, \mathbf{b} \)?`, back: String.raw`\( \tfrac12|\mathbf{a}\times\mathbf{b}| \)` },
     { front: String.raw`\( \mathbf{i}\times\mathbf{j},\ \mathbf{j}\times\mathbf{k},\ \mathbf{k}\times\mathbf{i} \)?`, back: String.raw`\( \mathbf{k},\ \mathbf{i},\ \mathbf{j} \) (reverse order gives minus signs)` },
-    { front: String.raw`Volume of parallelepiped with edges \( \mathbf{a},\mathbf{b},\mathbf{c} \)?`, back: String.raw`\( |(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}| \) = modulus of the 3&times;3 determinant with rows \( \mathbf{a},\mathbf{b},\mathbf{c} \)` },
+    { front: String.raw`Volume of parallelepiped with edges \( \mathbf{a},\mathbf{b},\mathbf{c} \)?`, back: String.raw`\( |(\mathbf{a}\times\mathbf{b})\cdot\mathbf{c}| \) = modulus of the \(3\times 3\) determinant with rows \( \mathbf{a},\mathbf{b},\mathbf{c} \)` },
     { front: String.raw`Coplanarity test for \( \mathbf{a},\mathbf{b},\mathbf{c} \)?`, back: String.raw`\( (\mathbf{a}\times\mathbf{b})\cdot\mathbf{c} = 0 \)` },
     { front: String.raw`Expand \( \mathbf{a}\times(\mathbf{b}\times\mathbf{c}) \)`, back: String.raw`\( (\mathbf{a}\cdot\mathbf{c})\mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\mathbf{c} \)` },
     { front: String.raw`Vector equation of the line through \( A \) and \( B \)?`, back: String.raw`\( \mathbf{r} = \mathbf{a} + t(\mathbf{b}-\mathbf{a}),\ t\in\mathbb{R} \)` },
@@ -484,7 +484,7 @@ Use it to check your answer quickly. For parallel planes written with the <em>sa
       section: "3.5", difficulty: 1,
       stem: "",
       prompt: String.raw`Let \( \mathbf{a} = a_1\mathbf{i}+a_2\mathbf{j}+a_3\mathbf{k} \) and \( \mathbf{b} = b_1\mathbf{i}+b_2\mathbf{j}+b_3\mathbf{k} \). From the formal definition of the vector product as the determinant of a matrix, write \( \mathbf{a}\times\mathbf{b} \) in terms of the unit vectors \( \mathbf{i},\mathbf{j},\mathbf{k} \).`,
-      hints: [String.raw`Expand along the first row using 2&times;2 cofactors with signs \( +,-,+ \).`],
+      hints: [String.raw`Expand along the first row using \(2\times 2\) cofactors with signs \( +,-,+ \).`],
       solution: String.raw`\[ \mathbf{a}\times\mathbf{b} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix} = \begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix}\mathbf{i} - \begin{vmatrix}a_1&a_3\\b_1&b_3\end{vmatrix}\mathbf{j} + \begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\mathbf{k} \]
 \[ = (a_2b_3-a_3b_2)\mathbf{i} - (a_1b_3-a_3b_1)\mathbf{j} + (a_1b_2-a_2b_1)\mathbf{k}. \]`,
       answer: String.raw`\( (a_2b_3-a_3b_2)\mathbf{i} - (a_1b_3-a_3b_1)\mathbf{j} + (a_1b_2-a_2b_1)\mathbf{k} \)`
@@ -511,7 +511,7 @@ Hence \( (\mathbf{a}\times\mathbf{b})\cdot\mathbf{c} = \begin{vmatrix}a_1&a_2&a_
       section: "3.6", difficulty: 1,
       stem: "",
       prompt: String.raw`You are given that \( \mathbf{a} = \mathbf{i}-2\mathbf{j}+3\mathbf{k} \), \( \mathbf{b} = 2\mathbf{i}+\mathbf{j}-\mathbf{k} \), \( \mathbf{c} = 3\mathbf{i}+2\mathbf{j}-\mathbf{k} \). Find the triple scalar product \( (\mathbf{a}\times\mathbf{b})\cdot\mathbf{c} \).`,
-      hints: [String.raw`Either compute \( \mathbf{a}\times\mathbf{b} \) and dot with \( \mathbf{c} \), or evaluate the 3&times;3 determinant with rows \( \mathbf{a},\mathbf{b},\mathbf{c} \).`],
+      hints: [String.raw`Either compute \( \mathbf{a}\times\mathbf{b} \) and dot with \( \mathbf{c} \), or evaluate the \(3\times 3\) determinant with rows \( \mathbf{a},\mathbf{b},\mathbf{c} \).`],
       solution: String.raw`<p>\( \mathbf{a}\times\mathbf{b} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\1&-2&3\\2&1&-1\end{vmatrix} = (2-3)\mathbf{i} - (-1-6)\mathbf{j} + (1+4)\mathbf{k} = -\mathbf{i}+7\mathbf{j}+5\mathbf{k} \).</p>
 <p>\( (\mathbf{a}\times\mathbf{b})\cdot\mathbf{c} = (-1)(3) + (7)(2) + (5)(-1) = -3 + 14 - 5 = 6 \).</p>`,
       answer: String.raw`\( 6 \)`
