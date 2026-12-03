@@ -190,7 +190,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ---------- Notes ---------- */
 .notes p, .notes li { hyphens: auto; }
-.notes svg, .qcard svg { max-width: 100%; height: auto; color: var(--ink); }
+.notes svg:not(.katex svg), .qcard svg:not(.katex svg) { max-width: 100%; height: auto; color: var(--ink); }
 .notes-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 30px; box-shadow: var(--shadow); }
 @media (max-width: 640px) { .notes-card { padding: 18px 16px; } }
 .defn, .thm, .example, .method, .pitfall, .aside { position: relative; margin: 1.2em 0; padding: .8em 1.1em .7em; border-radius: 8px; border-left: 4px solid; }
@@ -305,3 +305,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .brand .logo { width: 26px; height: 26px; font-size: 1rem; }
   .tb-btn { padding: 0 8px; }
 }
+/* never let page rules touch KaTeX's own drawing (sqrt signs, long arrows, braces) */
+.katex svg { max-width: none !important; }
+h4 .katex, .label .katex, .tcard .n .katex { text-transform: none; letter-spacing: normal; }
